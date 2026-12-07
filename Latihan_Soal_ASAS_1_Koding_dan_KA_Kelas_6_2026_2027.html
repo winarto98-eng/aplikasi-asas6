@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Latihan Soal ASAS 1 - Koding dan Kecerdasan Artifisial Kelas VI</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #f59e0b;
+    --accent: #06b6d4;
+    --success: #10b981;
+    --success-bg: #d1fae5;
+    --danger: #ef4444;
+    --danger-bg: #fee2e2;
+    --bg: #f0f9ff;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #dbeafe 0%, #fef3c7 50%, #e0e7ff 100%);
+    min-height: 100vh;
+    color: var(--text);
+    padding-bottom: 92px;
+  }
+  .container { max-width: 780px; margin: 0 auto; padding: 14px; }
+
+  /* Hero Card */
+  .hero-card {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #06b6d4 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 24px 18px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.28);
+    margin-bottom: 18px;
+    border: 3px solid #fff;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: #fbbf24;
+    color: #1e1b4b;
+    font-weight: 800;
+    font-size: 0.78rem;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 0.8px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .hero-title { font-size: 1.42rem; font-weight: 900; line-height: 1.25; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+  .hero-sub { font-size: 1rem; font-weight: 700; margin-top: 8px; color: #fef08a; }
+  .hero-year { font-size: 0.9rem; margin-top: 4px; opacity: 0.95; font-weight: 600; }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+    border: 2px solid #e2e8f0;
+    margin-bottom: 16px;
+  }
+
+  /* Login Form */
+  .form-group { margin-bottom: 16px; }
+  .form-label { display: block; font-weight: 700; margin-bottom: 6px; color: #334155; font-size: 0.98rem; }
+  .form-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    background: #f8fafc;
+  }
+  .form-input:focus { outline: none; border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15); }
+  .info-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 16px 0; }
+  .pill { background: #eff6ff; border: 1.5px solid #bfdbfe; color: #1d4ed8; padding: 6px 12px; border-radius: 12px; font-size: 0.85rem; font-weight: 700; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 14px; padding: 13px 18px;
+    font-size: 0.98rem; font-weight: 800; cursor: pointer;
+    transition: transform 0.12s, box-shadow 0.12s, background 0.2s;
+    user-select: none;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(135deg, #2563eb, #3b82f6); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.3); width: 100%; font-size: 1.06rem; }
+  .btn-success { background: linear-gradient(135deg, #059669, #10b981); color: #fff; box-shadow: 0 4px 12px rgba(16,185,129,0.3); }
+  .btn-warning { background: linear-gradient(135deg, #d97706, #f59e0b); color: #fff; box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+  .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+  .btn-outline { background: #fff; color: #334155; border: 2px solid #cbd5e1; }
+  .btn-sm { padding: 8px 13px; font-size: 0.86rem; border-radius: 10px; }
+
+  /* Sticky Top Bar */
+  .top-bar {
+    position: sticky; top: 8px; z-index: 40;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-radius: 16px; padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08); border: 2px solid #dbeafe;
+    margin-bottom: 14px;
+  }
+  .timer-box {
+    background: #fef3c7; color: #b45309; border: 2px solid #fcd34d;
+    padding: 6px 12px; border-radius: 12px; font-weight: 900; font-size: 0.96rem;
+    display: flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums;
+  }
+  .timer-box.urgent { background: #fee2e2; color: #dc2626; border-color: #fca5a5; animation: pulse 1s infinite; }
+  @keyframes pulse { 50% { opacity: 0.7; } }
+
+  /* Question Meta */
+  .q-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px dashed #e2e8f0; }
+  .q-num-badge { background: #2563eb; color: #fff; font-weight: 800; padding: 5px 14px; border-radius: 999px; font-size: 0.94rem; }
+  .q-type-badge { background: #e0f2fe; color: #0369a1; font-weight: 700; padding: 4px 12px; border-radius: 999px; font-size: 0.82rem; }
+  .q-cog-badge { background: #fce7f3; color: #be185d; font-weight: 700; padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; }
+
+  .q-text { font-size: 1.05rem; line-height: 1.62; color: #0f172a; font-weight: 600; margin-bottom: 14px; }
+  .stimulus-box {
+    background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px;
+    padding: 13px; margin-bottom: 14px; overflow-x: auto;
+  }
+  .stimulus-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+  .data-table { width: 100%; border-collapse: collapse; margin: 2px auto; font-size: 0.93rem; background: #fff; }
+  .data-table th { background: #2563eb; color: #fff; padding: 9px 10px; font-weight: 700; text-align: left; }
+  .data-table td { border: 1px solid #cbd5e1; padding: 8px 10px; font-weight: 600; }
+  .data-table tr:nth-child(even) td { background: #f1f5f9; }
+
+  /* Options PG */
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 13px 15px; border: 2px solid #cbd5e1; border-radius: 15px;
+    background: #fff; cursor: pointer; transition: all 0.15s;
+  }
+  .option-item:hover { border-color: #60a5fa; background: #eff6ff; }
+  .option-item.selected { border-color: #2563eb; background: #dbeafe; box-shadow: 0 3px 10px rgba(37,99,235,0.12); }
+  .option-item.correct-opt { border-color: #10b981 !important; background: #d1fae5 !important; }
+  .option-item.wrong-opt { border-color: #ef4444 !important; background: #fee2e2 !important; }
+  .opt-marker {
+    min-width: 32px; height: 32px; border-radius: 10px;
+    background: #f1f5f9; color: #334155; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+    border: 1.5px solid #cbd5e1;
+  }
+  .option-item.selected .opt-marker { background: #2563eb; color: #fff; border-color: #2563eb; }
+  .opt-label-text { font-size: 0.99rem; line-height: 1.48; font-weight: 600; padding-top: 3px; flex: 1; }
+
+  /* Text Inputs for Isian / Uraian */
+  .input-boxes-wrap { display: flex; flex-direction: column; gap: 12px; }
+  .sub-input-group { background: #f8fafc; padding: 12px; border-radius: 14px; border: 1.5px solid #cbd5e1; }
+  .sub-input-label { font-size: 0.92rem; font-weight: 700; color: #1d4ed8; margin-bottom: 6px; display: block; }
+  .answer-input, .answer-textarea {
+    width: 100%; padding: 11px 14px; border: 2px solid #94a3b8; border-radius: 12px;
+    font-size: 0.98rem; font-weight: 600; background: #fff;
+  }
+  .answer-textarea { min-height: 76px; resize: vertical; line-height: 1.45; }
+  .answer-input:focus, .answer-textarea:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px; border-radius: 16px; padding: 15px 16px;
+    border-width: 2.5px; border-style: solid; animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .feedback-correct { background: var(--success-bg); border-color: var(--success); color: #065f46; }
+  .feedback-wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; }
+  .feedback-title { font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .feedback-exp { font-size: 0.95rem; line-height: 1.55; color: #1e293b; background: rgba(255,255,255,0.82); padding: 11px 13px; border-radius: 10px; margin-top: 6px; }
+
+  /* Bottom Navigation */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+    background: #ffffff; border-top: 2px solid #e2e8f0;
+    padding: 10px 14px; box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  }
+  .bottom-nav-inner { max-width: 780px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Map Grid */
+  .map-grid {
+    display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; margin-top: 10px;
+  }
+  @media (max-width: 480px) { .map-grid { grid-template-columns: repeat(5, 1fr); } }
+  .map-btn {
+    aspect-ratio: 1; border-radius: 10px; border: 2px solid #cbd5e1;
+    background: #fff; font-weight: 800; font-size: 0.88rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: #334155;
+  }
+  .map-btn.active { border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.25); }
+  .map-btn.answered-correct { background: #10b981; color: #fff; border-color: #059669; }
+  .map-btn.answered-wrong { background: #ef4444; color: #fff; border-color: #dc2626; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 22px; max-width: 420px; width: 100%;
+    padding: 24px 20px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    border: 3px solid #fde68a;
+  }
+  .modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+
+  /* Result Screen */
+  .score-circle {
+    width: 142px; height: 142px; border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    margin: 14px auto; border: 6px solid #fde047; box-shadow: 0 10px 25px rgba(37,99,235,0.3);
+  }
+  .score-val { font-size: 2.5rem; font-weight: 900; line-height: 1; }
+  .score-lbl { font-size: 0.85rem; font-weight: 700; opacity: 0.92; margin-top: 4px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  .stat-box { padding: 14px; border-radius: 16px; text-align: center; font-weight: 800; }
+  .stat-correct { background: #d1fae5; color: #065f46; border: 2px solid #6ee7b7; }
+  .stat-wrong { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+  .hidden { display: none !important; }
+  .scratch-block {
+    display: inline-block; background: #f59e0b; color: #fff; font-weight: 800;
+    padding: 5px 12px; border-radius: 8px; margin: 3px 0; box-shadow: 0 2px 0 #b45309;
+    font-size: 0.88rem;
+  }
+  .scratch-blue { background: #3b82f6; box-shadow: 0 2px 0 #1d4ed8; }
+  .scratch-purple { background: #8b5cf6; box-shadow: 0 2px 0 #6d28d9; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HERO HEADER -->
+  <div class="hero-card">
+    <div class="hero-badge">ASESMEN SUMATIF AKHIR SEMESTER 1</div>
+    <div class="hero-title">
+      APLIKASI SEDERHANA<br>
+      LATIHAN SOAL ASAS 1<br>
+      SEKOLAH DASAR
+    </div>
+    <div class="hero-sub">Kelas : VI (Enam) • Koding dan Kecerdasan Artifisial</div>
+    <div class="hero-year">Tahun Ajaran 2026/2027</div>
+  </div>
+
+  <!-- SCREEN 1: IDENTITAS -->
+  <div id="screen-start" class="card">
+    <h2 style="text-align:center; color:#1e3a8a; margin-bottom:6px; font-size:1.25rem;">Data Peserta Latihan</h2>
+    <p style="text-align:center; color:#64748b; font-size:0.92rem; margin-bottom:16px;">Lengkapi nama dan kelasmu sebelum memulai pengerjaan soal.</p>
+
+    <div class="info-pills">
+      <span class="pill">💻 45 Soal Lengkap</span>
+      <span class="pill">⏱️ Waktu 120 Menit</span>
+      <span class="pill">🔊 Efek Suara Interaktif</span>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="input-nama">Nama Lengkap :</label>
+      <input type="text" id="input-nama" class="form-input" placeholder="Ketik nama lengkapmu di sini..." autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="input-kelas">Kelas :</label>
+      <input type="text" id="input-kelas" class="form-input" value="VI" placeholder="Contoh: VI A / VI B" autocomplete="off">
+    </div>
+    <p id="start-error" style="color:#dc2626; font-weight:700; font-size:0.9rem; margin-bottom:12px; display:none;">⚠️ Harap isi Nama Lengkap dan Kelas terlebih dahulu!</p>
+    <button class="btn btn-primary" onclick="startQuiz()">🚀 Mulai Mengerjakan Soal</button>
+  </div>
+
+  <!-- SCREEN 2: EXAM -->
+  <div id="screen-exam" class="hidden">
+    <div class="top-bar">
+      <div>
+        <div id="disp-student" style="font-weight:800; font-size:0.9rem; color:#1e293b;">Siswa</div>
+        <div id="disp-progress" style="font-size:0.8rem; color:#64748b; font-weight:700;">Terjawab: 0 / 45</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button class="btn btn-outline btn-sm" onclick="toggleMap()">🗺️ Peta Soal</button>
+        <div id="timer-display" class="timer-box">⏱️ 02:00:00</div>
+      </div>
+    </div>
+
+    <!-- Collapsible Question Map -->
+    <div id="question-map-card" class="card hidden" style="padding:14px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="color:#1e3a8a; font-size:0.95rem;">Peta Nomor Soal (1 – 45)</strong>
+        <button class="btn btn-sm btn-outline" onclick="toggleMap()">Tutup ✕</button>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; font-size:0.78rem; margin-top:6px; font-weight:700;">
+        <span style="color:#059669;">■ Benar</span>
+        <span style="color:#dc2626;">■ Salah</span>
+        <span style="color:#64748b;">□ Belum Dijawab</span>
+      </div>
+      <div id="map-grid" class="map-grid"></div>
+    </div>
+
+    <!-- Question Container -->
+    <div id="question-card" class="card"></div>
+  </div>
+
+  <!-- SCREEN 3: RESULT -->
+  <div id="screen-result" class="card hidden">
+    <h2 style="text-align:center; color:#1e3a8a; font-size:1.35rem;">🎉 Hasil Latihan ASAS 1</h2>
+    <p id="res-identity" style="text-align:center; font-weight:700; color:#475569; margin-top:4px;"></p>
+
+    <div class="score-circle">
+      <div class="score-val" id="res-score">0</div>
+      <div class="score-lbl">NILAI AKHIR</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box stat-correct">
+        <div style="font-size:1.6rem;" id="res-correct">0</div>
+        <div>Jawaban Benar</div>
+      </div>
+      <div class="stat-box stat-wrong">
+        <div style="font-size:1.6rem;" id="res-wrong">0</div>
+        <div>Jawaban Salah</div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px; margin-top:14px;">
+      <button class="btn btn-primary" onclick="toggleFullReview()">📖 Lihat Pembahasan Lengkap Seluruh Soal</button>
+      <button class="btn btn-outline" onclick="location.reload()">🔄 Ulangi Latihan Dari Awal</button>
+    </div>
+
+    <div id="full-review-container" class="hidden" style="margin-top:20px; border-top:2px dashed #cbd5e1; padding-top:16px;"></div>
+  </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div id="bottom-nav" class="bottom-nav hidden">
+  <div class="bottom-nav-inner">
+    <button id="btn-prev" class="btn btn-outline" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+    <button id="btn-finish" class="btn btn-danger" onclick="openConfirmModal()">🏁 Selesai</button>
+    <button id="btn-next" class="btn btn-primary" onclick="nextQuestion()">Berikutnya ➡️</button>
+  </div>
+</div>
+
+<!-- CONFIRMATION MODAL -->
+<div id="confirm-modal" class="modal-backdrop">
+  <div class="modal-box">
+    <div style="font-size:2.6rem; margin-bottom:8px;">🤔</div>
+    <h3 style="color:#1e293b; font-size:1.15rem; line-height:1.4;">Apakah anda yakin akan mengumpulkan jawaban?</h3>
+    <p id="modal-unanswered-info" style="color:#64748b; font-size:0.9rem; margin-top:8px;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-warning" onclick="closeConfirmModal()">Teliti Jawaban Lagi</button>
+      <button class="btn btn-success" onclick="submitQuiz()">Yakin</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Web Audio API Synthesizer (No external audio files)
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function playSound(isCorrect) {
+  try {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    if (isCorrect) {
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+        gain.gain.setValueAtTime(0.22, now + idx * 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.29);
+      });
+    } else {
+      [300, 220].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.16);
+        gain.gain.setValueAtTime(0.18, now + idx * 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.16 + 0.28);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.16); osc.stop(now + idx * 0.16 + 0.29);
+      });
+    }
+  } catch (e) {}
+}
+
+// 45 Soal Presisi Sesuai Kisi-Kisi Koding dan Kecerdasan Artifisial Kelas VI (2026/2027)
+const questions = [
+  // === PILIHAN GANDA (Nomor 1 - 20) ===
+  {
+    num: 1, type: 'PG', cognitive: 'C5', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Perhatikan deskripsi perkembangan teknologi berikut:<br><i>"Dahulu manusia menghitung menggunakan sempoa dan mencatat di atas kertas. Kemudian muncul kalkulator mekanis, komputer meja berukuran besar, ponsel pintar yang terhubung internet, hingga kini sistem komputer mampu belajar mandiri dan membantu manusia membuat gambar maupun menjawab pertanyaan secara otomatis."</i><br>Kesimpulan yang paling tepat mengenai proses perkembangan teknologi digital tersebut adalah ....`,
+    options: [
+      `Teknologi digital berkembang dari alat bantu hitung manual menuju sistem cerdas yang otomatis dan terhubung.`,
+      `Teknologi manual lebih canggih dan cepat dibandingkan teknologi kecerdasan artifisial masa kini.`,
+      `Perkembangan teknologi hanya berfokus pada memperbesar ukuran mesin agar mudah dilihat.`,
+      `Komputer modern tidak lagi membutuhkan data maupun perintah dari manusia untuk bekerja.`
+    ],
+    answer: 0,
+    explanation: `Perkembangan teknologi digital bergerak secara bertahap dari alat hitung mekanis/manual sederhana menjadi komputer elektronik, perangkat terhubung jaringan, hingga sistem cerdas berbasis Kecerdasan Artifisial (AI).`
+  },
+  {
+    num: 2, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Perhatikan perbandingan dua alat hitung dari era berbeda berikut ini! Analisis utama yang membedakan transisi teknologi mekanis menuju komputer elektronik adalah ....`,
+    stimulus: `<table class="data-table">
+      <tr><th>Aspek</th><th>Pascaline (Era Mekanis)</th><th>Komputer Elektronik</th></tr>
+      <tr><td>Penggerak Utama</td><td>Roda gigi dan tuas logam diputar tangan</td><td>Sinyal listrik, tabung vakum / transistor / chip</td></tr>
+      <tr><td>Penyimpanan Program</td><td>Tidak dapat menyimpan program otomatis</td><td>Dapat menyimpan instruksi di dalam memori</td></tr>
+      <tr><td>Kecepatan Hitung</td><td>Lambat (hitungan detik per operasi)</td><td>Sangat cepat (jutaan operasi per detik)</td></tr>
+    </table>`,
+    options: [
+      `Penggunaan komponen elektronik dan pemrosesan sinyal listrik menggantikan roda gigi mekanis sehingga perhitungan jauh lebih cepat dan terprogram.`,
+      `Komputer elektronik masih digerakkan menggunakan tenaga putaran roda gigi logam secara manual.`,
+      `Alat hitung mekanis memiliki kapasitas memori digital yang lebih besar dibandingkan komputer elektronik.`,
+      `Transisi teknologi terjadi karena alat hitung mekanis sudah menggunakan jaringan internet nirkabel.`
+    ],
+    answer: 0,
+    explanation: `Transisi dari era mekanis ke elektronik ditandai oleh pergantian roda gigi fisik menjadi komponen elektronik (sinyal listrik/biner) yang mampu menyimpan instruksi dan menghitung sangat cepat.`
+  },
+  {
+    num: 3, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Perhatikan beberapa ciri teknologi komputer berikut:<br>
+    (1) Menggunakan mikroprosesor (VLSI) sehingga lahir komputer pribadi (PC) dan laptop.<br>
+    (2) Menggunakan tabung vakum berukuran raksasa dan cepat panas.<br>
+    (3) Menggunakan sirkuit terpadu (IC) sehingga ukuran komputer mulai mengecil.<br>
+    (4) Menggunakan transistor menggantikan tabung vakum.<br>
+    Urutan perkembangan generasi komputer dari yang paling awal hingga lebih modern adalah ....`,
+    options: [
+      `(2) – (4) – (3) – (1)`,
+      `(2) – (3) – (4) – (1)`,
+      `(4) – (2) – (3) – (1)`,
+      `(1) – (3) – (4) – (2)`
+    ],
+    answer: 0,
+    explanation: `Urutan generasi komputer: Gen 1 Tabung Vakum (2) → Gen 2 Transistor (4) → Gen 3 Integrated Circuit/IC (3) → Gen 4 Mikroprosesor (1).`
+  },
+  {
+    num: 4, type: 'PG', cognitive: 'C5', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Komputer ENIAC pada generasi pertama memiliki berat sekitar 30 ton, menempati ruangan seluas satu aula besar, serta menggunakan lebih dari 17.000 tabung vakum kaca. Saat dioperasikan, suhu ruangan menjadi sangat panas dan lampu di sekitar kota sempat meredup. Penyebab utama kelemahan operasional mesin pada generasi pertama tersebut adalah ....`,
+    options: [
+      `Tabung vakum membutuhkan daya listrik sangat besar dan menghasilkan panas berlebih sehingga mudah rusak.`,
+      `Komputer generasi pertama sudah menggunakan layar sentuh beresolusi tinggi yang boros baterai.`,
+      `Komputer ENIAC terlalu kecil sehingga komponen di dalamnya saling berhimpitan.`,
+      `Sistem pendingin menggunakan kecerdasan artifisial belum terhubung ke satelit.`
+    ],
+    answer: 0,
+    explanation: `Ribuan tabung vakum (vacuum tubes) menyerap daya listrik amat besar dan memancarkan panas tinggi sehingga komponen cepat terbakar dan kurang efisien.`
+  },
+  {
+    num: 5, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Saat Raka membuka aplikasi pemutar video di internet, halaman beranda langsung menampilkan video tentang eksperimen sains dan robotika yang memang sering ditonton Raka sebelumnya. Teknologi yang memungkinkan sistem memberikan rekomendasi sesuai kebiasaan pengguna adalah ....`,
+    options: [
+      `Kecerdasan Artifisial (Artificial Intelligence / AI) dan pembelajaran mesin`,
+      `Perangkat keras pencetak dokumen (printer laser)`,
+      `Kabel jaringan lokal (LAN) tanpa koneksi internet`,
+      `Sistem pengolah angka manual (spreadsheet luring)`
+    ],
+    answer: 0,
+    explanation: `Kecerdasan Artifisial (AI) menganalisis pola riwayat tontonan pengguna untuk memprediksi dan merekomendasikan konten yang paling relevan.`
+  },
+  {
+    num: 6, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Dina sedang mengetik tugas laporan pengamatan di komputer. Ia menekan tombol huruf pada keyboard, lalu huruf muncul di layar monitor setelah diproses oleh sistem komputer. Perangkat keras utama yang berfungsi sebagai otak komputer untuk mengolah perintah dan data tersebut adalah ....`,
+    options: [
+      `CPU (Central Processing Unit) / Prosesor`,
+      `Monitor LED`,
+      `Speaker aktif`,
+      `Flashdisk`
+    ],
+    answer: 0,
+    explanation: `CPU (Central Processing Unit) atau prosesor bertugas memproses seluruh instruksi, perhitungan logika, dan pengolahan data di dalam komputer.`
+  },
+  {
+    num: 7, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Kelompok belajar Kelas VI akan mempresentasikan hasil proyek poster digital di depan 30 teman sekelas agar gambar dan tulisannya terlihat besar dan jelas oleh seluruh ruangan. Perangkat keluaran (output) visual yang paling relevan digunakan adalah ....`,
+    options: [
+      `Proyektor LCD (LCD Projector)`,
+      `Scanner dokumen`,
+      `Mikrofon nirkabel`,
+      `Mouse optik`
+    ],
+    answer: 0,
+    explanation: `Proyektor LCD adalah perangkat output visual yang memancarkan tampilan layar komputer ke bidang layar lebar sehingga dapat dilihat banyak orang sekaligus.`
+  },
+  {
+    num: 8, type: 'PG', cognitive: 'C5', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Sinta ingin mengirimkan file presentasi berukuran besar dari laptopnya ke komputer guru di ruang berbeda secara cepat tanpa harus memindahkan kabel secara fisik. Teknologi yang paling tepat untuk memungkinkan pertukaran file antarkomputer tersebut adalah ....`,
+    options: [
+      `Jaringan komputer dan layanan penyimpanan awan (cloud storage) / Wi-Fi`,
+      `Papan ketik (keyboard) mekanis`,
+      `Alat pemindai kode batang (barcode scanner)`,
+      `Pengeras suara (headset) kabel`
+    ],
+    answer: 0,
+    explanation: `Jaringan komputer (seperti Wi-Fi/internet) beserta layanan cloud storage atau berbagi file jaringan memungkinkan transfer data antarkomputer secara cepat dan praktis.`
+  },
+  {
+    num: 9, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Perhatikan pernyataan mengenai perangkat komputer berikut:<br>
+    1) Laptop memiliki layar, prosesor, dan keyboard, tetapi belum terpasang sistem operasi maupun aplikasi.<br>
+    2) Sebuah aplikasi pengolah gambar tersedia, tetapi tidak ada perangkat komputer untuk menjalankannya.<br>
+    Analisis hubungan fungsi antara perangkat keras (hardware) dan perangkat lunak (software) yang tepat adalah ....`,
+    options: [
+      `Perangkat keras dan perangkat lunak saling bergantung; perangkat keras tidak dapat bekerja tanpa perintah dari perangkat lunak, dan sebaliknya.`,
+      `Perangkat keras tetap dapat menjalankan aplikasi pengedit video meskipun tidak memiliki perangkat lunak apa pun.`,
+      `Perangkat lunak dapat beroperasi mandiri di udara tanpa memerlukan perangkat keras.`,
+      `Perangkat keras dan perangkat lunak memiliki bentuk fisik yang sama dan dapat dilepas pasang dengan tangan.`
+    ],
+    answer: 0,
+    explanation: `Hardware (fisik) dan software (program/instruksi) merupakan satu kesatuan sistem yang saling melengkapi agar komputer dapat dioperasikan.`
+  },
+  {
+    num: 10, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Dampak Teknologi Digital',
+    text: `Budi menemukan sebuah artikel berita di media sosial yang judulnya sangat menghebohkan, tetapi tidak mencantumkan nama penulis, sumber resmi, maupun tanggal terbit, serta mengajak pembaca segera menyebarkannya. Kekurangan konten digital berdasarkan permasalahan tersebut adalah ....`,
+    options: [
+      `Rentan mengandung informasi palsu (hoaks) karena siapa pun dapat membuat dan menyebarkan konten tanpa verifikasi.`,
+      `Konten digital selalu memerlukan biaya cetak kertas yang mahal setiap kali dibagikan.`,
+      `Konten digital tidak dapat dibuka menggunakan ponsel pintar maupun komputer.`,
+      `Semua informasi yang beredar di media sosial pasti sudah diperiksa kebenarannya oleh pemerintah.`
+    ],
+    answer: 0,
+    explanation: `Kemudahan publikasi di ruang digital membuat informasi yang tidak akurat atau hoaks mudah menyebar jika pembuatnya tidak mencantumkan sumber terpercaya.`
+  },
+  {
+    num: 11, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Memproduksi Konten Digital',
+    text: `Ketika kita menggunakan aplikasi Kecerdasan Artifisial (AI) seperti Gemini untuk membuat cerita anak atau ilustrasi poster, kita menuliskan kalimat perintah yang jelas dan terperinci agar AI menghasilkan karya sesuai keinginan. Istilah yang tepat untuk menyebutkan perintah dalam AI tersebut adalah ....`,
+    options: [
+      `Prompt`,
+      `Browser`,
+      `Hardware`,
+      `Pixel`
+    ],
+    answer: 0,
+    explanation: `Prompt adalah instruksi, pertanyaan, atau teks perintah yang diberikan pengguna kepada model Kecerdasan Artifisial (AI) untuk menghasilkan keluaran tertentu.`
+  },
+  {
+    num: 12, type: 'PG', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Memproduksi Konten Digital',
+    text: `Saat mencari bahan tugas sekolah di internet, kita menemukan dua situs dengan informasi yang berbeda. Tindakan yang tepat untuk memeriksa kebenaran dan keakuratan informasi tersebut adalah ....`,
+    options: [
+      `Melakukan verifikasi dengan membandingkan informasi dari beberapa sumber resmi dan tepercaya.`,
+      `Langsung menyalin informasi yang tampil paling atas tanpa membaca isinya.`,
+      `Membagikan tautan berita ke grup kelas agar teman-teman ikut bingung.`,
+      `Memilih berita yang gambarnya paling mencolok meskipun sumbernya tidak jelas.`
+    ],
+    answer: 0,
+    explanation: `Verifikasi (cek silang) ke situs resmi lembaga pendidikan, pemerintah, atau media kredibel memastikan keakuratan data sebelum digunakan.`
+  },
+  {
+    num: 13, type: 'PG', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Perhatikan perbedaan dua contoh berikut:<br>
+    • Contoh X: Daftar angka mentah nilai ulangan 30 siswa yang masih acak.<br>
+    • Contoh Y: Grafik batang rata-rata nilai kelas VI yang sudah dihitung dan siap dilaporkan kepada orang tua.<br>
+    Pernyataan yang tepat untuk membedakan keduanya adalah ....`,
+    options: [
+      `Contoh X adalah data mentah, sedangkan Contoh Y adalah informasi yang diperoleh dari data yang telah diolah.`,
+      `Contoh X adalah informasi siap pakai, sedangkan Contoh Y adalah data mentah yang belum diproses.`,
+      `Keduanya merupakan perangkat keras komputer untuk mencetak nilai.`,
+      `Data mentah selalu berbentuk grafik, sedangkan informasi selalu berbentuk angka acak.`
+    ],
+    answer: 0,
+    explanation: `Data adalah fakta atau angka mentah yang belum diolah (X), sedangkan informasi adalah hasil pengolahan data sehingga memiliki makna dan berguna untuk pengambilan keputusan (Y).`
+  },
+  {
+    num: 14, type: 'PG', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Memproduksi Konten Digital',
+    text: `Edo ingin mengampanyekan kebiasaan membuang sampah pada tempatnya kepada adik-adik kelas I dan II SD. Edo memilih membuat <b>komik digital</b> penuh warna dengan tokoh hewan yang lucu. Kesesuaian penggunaan komik digital sebagai media penyampaian pesan adalah ....`,
+    options: [
+      `Sangat sesuai karena perpaduan gambar menarik dan dialog singkat mudah dipahami serta disukai anak-anak.`,
+      `Tidak sesuai karena anak-anak kelas rendah lebih menyukai laporan teks panjang tanpa gambar.`,
+      `Kurang tepat karena komik digital hanya boleh berisi rumus matematika yang rumit.`,
+      `Tidak efektif karena komik digital tidak dapat menyampaikan pesan moral apa pun.`
+    ],
+    answer: 0,
+    explanation: `Komik digital memadukan ilustrasi visual dan alur cerita ringan sehingga efektif menarik perhatian dan memudahkan pemahaman pesan bagi siswa SD.`
+  },
+  {
+    num: 15, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Memproduksi Konten Digital',
+    text: `Perhatikan dua contoh prompt untuk membuat poster digital berikut:<br>
+    • <b>Prompt A:</b> "Buatkan poster hemat air."<br>
+    • <b>Prompt B:</b> "Buatkan poster digital untuk siswa SD tentang cara menghemat air di sekolah, memuat 3 ajakan utama (tutup keran rapat, siram tanaman secukupnya, lapor keran bocor) dengan ilustrasi kartun ceria berwarna biru muda dan kuning."<br>
+    Keunggulan Prompt B dibandingkan Prompt A adalah ....`,
+    options: [
+      `Memuat tujuan, sasaran pembaca, rincian isi, dan gaya tampilan secara spesifik sehingga hasil AI lebih akurat.`,
+      `Menggunakan kalimat yang sangat singkat sehingga AI bebas menebak-nebak isi poster.`,
+      `Menghilangkan sasaran pembaca agar poster dapat digunakan untuk segala keperluan tanpa batas.`,
+      `Membuat AI bekerja lebih lambat karena terlalu banyak menyebutkan warna.`
+    ],
+    answer: 0,
+    explanation: `Prompt yang efektif mencakup elemen lengkap: tujuan, audiens/sasaran, poin isi, dan gaya visual sehingga output sesuai harapan.`
+  },
+  {
+    num: 16, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Lani menulis artikel singkat di blog sekolah yang membahas aplikasi belajar bahasa Inggris. Di dalamnya Lani menjelaskan fitur kamus suara yang sangat membantu, tetapi juga mencatat bahwa aplikasi tersebut membutuhkan kuota internet yang cukup besar. Jenis konten digital yang dibuat Lani termasuk kategori ....`,
+    options: [
+      `Konten ulasan (review)`,
+      `Konten berita duka`,
+      `Konten iklan lowongan kerja`,
+      `Konten permainan tebak angka`
+    ],
+    answer: 0,
+    explanation: `Konten ulasan (review) menyajikan penilaian objektif mengenai kelebihan, kekurangan, serta pengalaman penggunaan suatu produk atau aplikasi.`
+  },
+  {
+    num: 17, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Perhatikan fitur-fitur pada ponsel pintar berikut:<br>
+    (1) Asisten virtual yang dapat menjawab pertanyaan melalui perintah suara.<br>
+    (2) Aplikasi penerjemah bahasa asing secara langsung melalui kamera.<br>
+    (3) Senter LED yang menyala saat tombol fisik ditekan.<br>
+    (4) Fitur buka kunci layar menggunakan pengenalan wajah (Face Unlock).<br>
+    Penerapan Kecerdasan Artifisial (AI) ditunjukkan oleh nomor ....`,
+    options: [
+      `(1), (2), dan (4)`,
+      `(1), (2), dan (3)`,
+      `(2) dan (3) saja`,
+      `(3) dan (4) saja`
+    ],
+    answer: 0,
+    explanation: `Asisten suara (pengenalan bahasa alami), penerjemah kamera (computer vision), dan pengenalan wajah semuanya memanfaatkan teknologi AI, sedangkan senter adalah rangkaian sakelar listrik biasa.`
+  },
+  {
+    num: 18, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Siswa kelas VI membuat beragam karya digital untuk pameran sekolah. Pasangan karya yang termasuk <b>konten visual</b> dan <b>konten audio</b> secara berurutan adalah ....`,
+    options: [
+      `Infografis digital dan siniar (podcast) dongeng anak`,
+      `Rekaman lagu daerah dan poster keselamatan jalan`,
+      `Video dokumenter sekolah dan foto kegiatan upacara`,
+      `Artikel berita dan animasi tiga dimensi`
+    ],
+    answer: 0,
+    explanation: `Infografis digital dinikmati melalui indra penglihatan (konten visual), sedangkan siniar/podcast dinikmati melalui indra pendengaran (konten audio).`
+  },
+  {
+    num: 19, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Perhatikan deskripsi media penyimpanan berikut: <i>"Di dalam laptop terdapat SSD internal tempat sistem operasi terpasang. Untuk memindahkan tugas ke komputer lain, Ari menyalin file ke dalam flashdisk dan kartu memori (SD Card)."</i><br>Pernyataan yang benar mengenai jenis media penyimpanan tersebut adalah ....`,
+    options: [
+      `SSD di dalam laptop merupakan penyimpanan internal, sedangkan flashdisk dan kartu memori merupakan penyimpanan eksternal.`,
+      `Flashdisk merupakan penyimpanan internal utama yang tidak pernah bisa dilepas dari laptop.`,
+      `SSD, flashdisk, dan kartu memori semuanya termasuk perangkat lunak pengolah kata.`,
+      `Kartu memori (SD Card) tidak dapat digunakan untuk menyimpan file foto maupun dokumen.`
+    ],
+    answer: 0,
+    explanation: `Penyimpanan internal terpasang tetap di dalam perangkat (seperti SSD/HDD internal), sedangkan penyimpanan eksternal bersifat portabel dan dapat dilepas-pasang (flashdisk, SD card).`
+  },
+  {
+    num: 20, type: 'PG', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Perhatikan matriks ragam kampanye pelestarian satwa langka berikut! Baris pernyataan manakah yang paling tepat memvalidasi ciri jenis kontennya?`,
+    stimulus: `<table class="data-table">
+      <tr><th>No</th><th>Contoh Karya Kampanye</th><th>Jenis Konten</th><th>Ciri Utama Valid</th></tr>
+      <tr><td>1</td><td>Artikel ajakan melindungi orangutan di blog</td><td>Konten Teks</td><td>Berupa tulisan/paragraf informasi</td></tr>
+      <tr><td>2</td><td>Poster digital gambar badak bercula satu</td><td>Konten Audio</td><td>Hanya dapat didengarkan lewat speaker</td></tr>
+      <tr><td>3</td><td>Siaran radio pendek suara burung cenderawasih</td><td>Konten Visual</td><td>Hanya berupa gambar diam tanpa suara</td></tr>
+      <tr><td>4</td><td>Film pendek dokumenter habitat penyu hijau</td><td>Konten Teks</td><td>Tidak memiliki unsur gambar maupun suara</td></tr>
+    </table>`,
+    options: [
+      `Baris 1 benar, sedangkan Baris 2, 3, dan 4 tertukar jenis serta cirinya.`,
+      `Baris 2 dan Baris 3 sudah sesuai antara karya dan ciri utamanya.`,
+      `Baris 4 benar karena film pendek hanya terdiri atas tulisan saja.`,
+      `Semua baris pada matriks tersebut sudah sepenuhnya benar.`
+    ],
+    answer: 0,
+    explanation: `Baris 1 tepat (artikel = konten teks). Baris 2 seharusnya Konten Visual, Baris 3 seharusnya Konten Audio, dan Baris 4 seharusnya Konten Audio-Visual (Video).`
+  },
+
+  // === ISIAN SINGKAT (Nomor 21 - 40) ===
+  {
+    num: 21, type: 'Isian', cognitive: 'C2', element: 'Pemecahan Masalah Menggunakan Berpikir Komputasional', topic: 'Tahapan Berpikir Komputasional',
+    text: `Saat mencari rute tercepat dari rumah ke sekolah pada peta, kita hanya memperhatikan jalan utama dan mengabaikan warna rumah atau jenis pohon di pinggir jalan. Teknik berpikir komputasional berupa pemilihan informasi penting dan mengabaikan detail yang tidak relevan disebut ....`,
+    fields: [{ label: 'Nama teknik berpikir komputasional:', accepted: ['abstraksi', 'abstraction'] }],
+    explanation: `Abstraksi adalah proses menyaring dan mengambil informasi inti yang penting saja serta mengabaikan hal-hal detail yang tidak diperlukan.`
+  },
+  {
+    num: 22, type: 'Isian', cognitive: 'C2', element: 'Pemecahan Masalah Menggunakan Berpikir Komputasional', topic: 'Tahapan Berpikir Komputasional',
+    text: `Urutan langkah-langkah logis, teratur, dan sistematis yang disusun untuk menyelesaikan suatu masalah atau menjalankan tugas disebut ....`,
+    fields: [{ label: 'Istilah yang tepat:', accepted: ['algoritma', 'algorithm'] }],
+    explanation: `Algoritma adalah rangkaian langkah-langkah sistematis dan berurutan untuk memecahkan suatu permasalahan.`
+  },
+  {
+    num: 23, type: 'Isian', cognitive: 'C2', element: 'Pemecahan Masalah Menggunakan Berpikir Komputasional', topic: 'Tahapan Berpikir Komputasional',
+    text: `Perhatikan jadwal pelajaran mingguan yang berulang setiap hari Senin hingga Sabtu! Dengan mengamati jadwal tersebut, siswa tahu buku apa yang harus dibawa besok. Dalam berpikir komputasional, kemampuan melihat kesamaan atau siklus berulang untuk memudahkan prediksi dan pemecahan masalah disebut pengenalan ....`,
+    fields: [{ label: 'Lengkapi istilah (pengenalan ...):', accepted: ['pola', 'pattern'] }],
+    explanation: `Pengenalan pola (pattern recognition) berfungsi menemukan kesamaan atau keteraturan berulang sehingga memudahkan prediksi dan penyelesaian masalah serupa.`
+  },
+  {
+    num: 24, type: 'Isian', cognitive: 'C2', element: 'Pemecahan Masalah Menggunakan Berpikir Komputasional', topic: 'Jenis-Jenis Aplikasi Pemrograman',
+    text: `Perhatikan susunan blok perintah berwarna-warni di bawah ini yang dapat disusun seperti potongan puzzle untuk membuat animasi dan gim interaktif! Aplikasi pemrograman visual berbasis blok yang populer digunakan siswa SD adalah ....`,
+    stimulus: `<div style="text-align:center;">
+      <div class="scratch-block">🚩 Ketika bendera hijau diklik</div><br>
+      <div class="scratch-block scratch-blue">gerak 10 langkah</div><br>
+      <div class="scratch-block scratch-purple">katakan "Halo Dunia!" selama 2 detik</div>
+    </div>`,
+    fields: [{ label: 'Nama aplikasi pemrograman:', accepted: ['scratch', 'aplikasi scratch'] }],
+    explanation: `Scratch adalah lingkungan pemrograman visual berbasis blok (block-based coding) yang dirancang ramah untuk anak-anak.`
+  },
+  {
+    num: 25, type: 'Isian', cognitive: 'C2', element: 'Pemecahan Masalah Menggunakan Berpikir Komputasional', topic: 'Pemrograman',
+    text: `Pada aplikasi pemrograman Scratch, objek atau karakter visual (seperti kucing, bola, atau tokoh animasi) yang dapat diberi blok perintah untuk bergerak dan berinteraksi di atas panggung disebut ....`,
+    fields: [{ label: 'Istilah karakter pada Scratch:', accepted: ['sprite', 'sprites'] }],
+    explanation: `Di dalam Scratch, setiap karakter atau objek yang diprogram di panggung (Stage) disebut Sprite.`
+  },
+  {
+    num: 26, type: 'Isian', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Charles Babbage dikenal sebagai "Bapak Komputer" karena pada abad ke-19 ia merancang mesin hitung mekanis otomatis yang menjadi cikal bakal komputer modern, yaitu Difference Engine dan ....`,
+    fields: [{ label: 'Nama mesin kedua rancangan Charles Babbage:', accepted: ['analytical engine', 'mesin analitik'] }],
+    explanation: `Charles Babbage merancang Difference Engine dan Analytical Engine yang memiliki konsep unit pemroses, memori, input, dan output.`
+  },
+  {
+    num: 27, type: 'Isian', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Sistem komputer memproses dan menyimpan seluruh teks, gambar, maupun suara menggunakan kombinasi dua angka kode biner, yaitu angka 0 dan angka ....`,
+    fields: [{ label: 'Angka pasangan kode biner:', accepted: ['1', 'satu'] }],
+    explanation: `Sistem bilangan biner dalam teknologi digital hanya menggunakan dua digit, yaitu 0 dan 1.`
+  },
+  {
+    num: 28, type: 'Isian', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Semua komponen fisik komputer yang dapat dilihat secara langsung dan disentuh oleh tangan—seperti monitor, keyboard, mouse, dan CPU—disebut perangkat keras atau ....`,
+    fields: [{ label: 'Istilah bahasa Inggrisnya:', accepted: ['hardware'] }],
+    explanation: `Hardware (perangkat keras) adalah komponen fisik sistem komputer yang tampak dan dapat disentuh.`
+  },
+  {
+    num: 29, type: 'Isian', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Microsoft Word, Google Docs, dan LibreOffice Writer adalah program komputer yang digunakan untuk mengetik surat, laporan, maupun cerita. Ketiga program tersebut dikelompokkan ke dalam aplikasi pengolah ....`,
+    fields: [{ label: 'Aplikasi pengolah ...:', accepted: ['kata', 'pengolah kata'] }],
+    explanation: `Microsoft Word, Google Docs, dan LibreOffice Writer termasuk perangkat lunak pengolah kata (word processor).`
+  },
+  {
+    num: 30, type: 'Isian', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Perhatikan daftar program berikut: <b>Microsoft Excel, Google Sheets, Microsoft PowerPoint, dan Canva</b>. Semua program tersebut merupakan komponen tidak berwujud fisik yang berisi instruksi digital untuk menjalankan tugas tertentu, sehingga dikelompokkan sebagai perangkat ....`,
+    fields: [{ label: 'Perangkat ... (atau istilah Inggrisnya):', accepted: ['lunak', 'perangkat lunak', 'software'] }],
+    explanation: `Program aplikasi seperti pengolah angka dan presentasi termasuk dalam kelompok perangkat lunak (software).`
+  },
+  {
+    num: 31, type: 'Isian', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Rani merekam suaranya saat membacakan puisi bertema kemerdekaan menggunakan mikrofon ponsel tanpa menyertakan gambar maupun video, lalu membagikannya dalam format MP3. Berdasarkan formatnya, karya Rani termasuk jenis konten ....`,
+    fields: [{ label: 'Jenis konten digital:', accepted: ['audio', 'konten audio', 'suara'] }],
+    explanation: `Konten yang hanya berisi rekaman suara atau bunyi tanpa elemen visual disebut konten audio.`
+  },
+  {
+    num: 32, type: 'Isian', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Sebuah infografis menyajikan data kependudukan menggunakan perpaduan ikon gambar, bagan warna-warni, dan ilustrasi grafis yang diam agar mudah dibaca sekilas. Berdasarkan formatnya, infografis termasuk jenis konten ....`,
+    fields: [{ label: 'Jenis konten digital:', accepted: ['visual', 'konten visual'] }],
+    explanation: `Infografis mengutamakan penyajian informasi melalui elemen grafis dan gambar yang dinikmati secara visual.`
+  },
+  {
+    num: 33, type: 'Isian', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Koperasi sekolah membuat poster digital berisi foto minuman sehat, daftar harga promo, serta ajakan membeli produk tersebut. Berdasarkan fungsinya, poster digital tersebut termasuk jenis konten ....`,
+    fields: [{ label: 'Jenis konten berdasarkan fungsinya:', accepted: ['promosi', 'konten promosi', 'iklan', 'komersial'] }],
+    explanation: `Konten yang bertujuan memperkenalkan, menawarkan, dan mengajak orang membeli suatu produk atau jasa disebut konten promosi/iklan.`
+  },
+  {
+    num: 34, type: 'Isian', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Ibu guru membagikan kuis daring interaktif agar siswa dapat berlatih soal IPA sambil bermain dan langsung mengetahui pembahasannya. Berdasarkan fungsinya, kuis daring tersebut termasuk jenis konten ....`,
+    fields: [{ label: 'Jenis konten berdasarkan fungsinya:', accepted: ['edukasi', 'konten edukasi', 'pendidikan', 'pembelajaran'] }],
+    explanation: `Konten yang dirancang untuk tujuan belajar, mengajar, dan menambah pengetahuan disebut konten edukasi.`
+  },
+  {
+    num: 35, type: 'Isian', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Pak Guru mengumpulkan lembaran nilai ulangan harian seluruh siswa sebelum dimasukkan ke dalam komputer untuk dihitung rata-rata dan peringkatnya menjadi laporan hasil belajar. Kumpulan angka mentah sebelum diolah tersebut dinamakan ....`,
+    fields: [{ label: 'Istilah yang tepat:', accepted: ['data', 'data mentah'] }],
+    explanation: `Data adalah bahan mentah (angka, simbol, fakta) yang dikumpulkan sebelum diproses menjadi informasi.`
+  },
+  {
+    num: 36, type: 'Isian', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Komponen Teknologi Digital',
+    text: `Monitor menampilkan gambar, speaker mengeluarkan suara musik, dan printer mencetak dokumen ke atas kertas. Ketiga perangkat keras tersebut dikelompokkan sebagai perangkat ....`,
+    fields: [{ label: 'Perangkat ... (atau istilah Inggrisnya):', accepted: ['keluaran', 'perangkat keluaran', 'output', 'perangkat output'] }],
+    explanation: `Perangkat keluaran (output device) berfungsi menampilkan atau mengeluarkan hasil pemrosesan komputer kepada pengguna.`
+  },
+  {
+    num: 37, type: 'Isian', cognitive: 'C2', element: 'Teknologi dan Konten Digital', topic: 'Dampak Teknologi Digital',
+    text: `Salah satu dampak negatif penyalahgunaan teknologi digital adalah mudahnya penyebaran berita bohong atau informasi palsu yang sengaja dibuat untuk menyesatkan masyarakat, yang sering disebut ....`,
+    fields: [{ label: 'Istilah berita bohong:', accepted: ['hoaks', 'hoax'] }],
+    explanation: `Hoaks (hoax) adalah informasi palsu atau berita bohong yang disebarkan untuk menipu atau menimbulkan keresahan.`
+  },
+  {
+    num: 38, type: 'Isian', cognitive: 'C3', element: 'Teknologi dan Konten Digital', topic: 'Dampak Teknologi Digital',
+    text: `Meskipun paman bekerja di luar pulau, keluarga di rumah tetap dapat bertatap muka dan mengobrol secara langsung melalui panggilan video (video call). Hal ini menunjukkan manfaat teknologi digital dalam mempermudah ....`,
+    fields: [{ label: 'Manfaat utama teknologi digital:', accepted: ['komunikasi', 'berkomunikasi', 'komunikasi jarak jauh'] }],
+    explanation: `Teknologi digital memangkas jarak dan waktu sehingga komunikasi jarak jauh dapat dilakukan secara langsung dan cepat.`
+  },
+  {
+    num: 39, type: 'Isian', cognitive: 'C3', element: 'Teknologi dan Konten Digital', topic: 'Dampak Teknologi Digital',
+    text: `Bermain gim daring terus-menerus hingga larut malam dapat membuat mata lelah, waktu belajar berkurang, dan seseorang menjadi lupa waktu. Dampak negatif penggunaan teknologi digital tersebut dikenal sebagai ....`,
+    fields: [{ label: 'Istilah dampak negatif:', accepted: ['kecanduan', 'kecanduan gawai', 'kecanduan gadget', 'kecanduan game', 'adiksi'] }],
+    explanation: `Penggunaan gawai/gim secara berlebihan tanpa kontrol waktu menyebabkan kecanduan (adiksi) digital yang mengganggu kesehatan dan aktivitas belajar.`
+  },
+  {
+    num: 40, type: 'Isian', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Saat menggunakan Gemini AI untuk membantu menyusun alur cerita komik edukasi, Bayu mengetikkan kalimat perintah secara rinci di kolom percakapan. Istilah untuk kalimat perintah atau instruksi kepada AI tersebut adalah ....`,
+    fields: [{ label: 'Istilah perintah kepada AI:', accepted: ['prompt'] }],
+    explanation: `Instruksi teks yang diberikan pengguna agar AI menghasilkan respon tertentu disebut prompt.`
+  },
+
+  // === URAIAN (Nomor 41 - 45) ===
+  {
+    num: 41, type: 'Uraian', cognitive: 'C5', element: 'Pemecahan Masalah Menggunakan Berpikir Komputasional', topic: 'Tahapan Berpikir Komputasional',
+    text: `Kelas VI akan membuat karya kolase biji-bijian bertema "Lingkungan Hijau" secara berkelompok. Rancanglah 4 langkah penyelesaian masalah tersebut secara berurutan dengan menerapkan tahapan berpikir komputasional (<b>Dekomposisi, Pengenalan Pola, Abstraksi, dan Algoritma</b>)!`,
+    fields: [
+      { label: '1. Dekomposisi (Memecah tugas):', keywords: ['pecah', 'bagi', 'tugas', 'pola', 'biji', 'lem', 'kelompok'] },
+      { label: '2. Pengenalan Pola (Mencari kesamaan):', keywords: ['pola', 'sama', 'warna', 'ukuran', 'bentuk', 'susun'] },
+      { label: '3. Abstraksi (Memilih hal penting):', keywords: ['penting', 'fokus', 'abaikan', 'pilih', 'sketsa', 'utama'] },
+      { label: '4. Algoritma (Urutan langkah kerja):', keywords: ['langkah', 'urut', 'gambar', 'oles', 'tempel', 'kering'] }
+    ],
+    explanation: `1. <b>Dekomposisi:</b> Memecah pekerjaan besar menjadi tugas-tugas kecil (menggambar sketsa, memilah biji, menempel).<br>
+    2. <b>Pengenalan Pola:</b> Mengelompokkan biji-bijian berdasarkan pola warna dan ukuran yang sama (misal biji kacang hijau untuk daun).<br>
+    3. <b>Abstraksi:</b> Fokus pada bentuk utama objek gambar dan mengabaikan detail rumit yang sulit ditempeli biji.<br>
+    4. <b>Algoritma:</b> Menyusun urutan kerja sistematis: buat sketsa → oleskan lem secukupnya → tempel biji sesuai pola → keringkan karya.`
+  },
+  {
+    num: 42, type: 'Uraian', cognitive: 'C5', element: 'Teknologi dan Konten Digital', topic: 'Konsep Dasar Teknologi Digital',
+    text: `Komputer modern saat ini telah memasuki era kecerdasan artifisial dan generasi kelima. Jelaskan <b>4 ciri utama</b> perkembangan teknologi pada era Kecerdasan Artifisial (AI), Big Data, dan komputer generasi kelima!`,
+    fields: [
+      { label: 'Ciri 1:', keywords: ['ai', 'kecerdasan', 'belajar', 'mandiri', 'otomatis', 'cerdas'] },
+      { label: 'Ciri 2:', keywords: ['big data', 'data', 'besar', 'cepat', 'analisis', 'olah'] },
+      { label: 'Ciri 3:', keywords: ['suara', 'gambar', 'bahasa', 'alami', 'interaksi', 'wajah'] },
+      { label: 'Ciri 4:', keywords: ['cloud', 'awan', 'internet', 'kecil', 'portabel', 'terhubung', 'paralel'] }
+    ],
+    explanation: `Empat ciri utama era komputer generasi kelima, AI, dan Big Data:<br>
+    1. Mampu belajar mandiri dan mengambil keputusan cerdas menyerupai pola pikir manusia (Artificial Intelligence).<br>
+    2. Mampu mengolah dan menganalisis data dalam jumlah sangat besar (Big Data) dengan kecepatan tinggi.<br>
+    3. Mendukung interaksi alami melalui pengenalan suara, bahasa manusia, dan pengenalan gambar/wajah.<br>
+    4. Terhubung secara global melalui jaringan internet dan komputasi awan (cloud computing) dengan ukuran perangkat yang ringkas dan efisien.`
+  },
+  {
+    num: 43, type: 'Uraian', cognitive: 'C6', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `Susunlah sebuah <b>prompt yang lengkap</b> untuk diberikan kepada AI agar menghasilkan naskah <b>komik edukasi 6 panel</b> bertema <i>"Bijak Menggunakan Internet"</i>! Pastikan prompt memuat komponen: (1) Tokoh, (2) Alur cerita 6 panel, dan (3) Pesan moral.`,
+    fields: [
+      { label: '1. Tokoh & Latar Komik:', keywords: ['tokoh', 'siswa', 'anak', 'guru', 'ibu', 'nama', 'sekolah', 'rumah'] },
+      { label: '2. Alur Cerita 6 Panel:', keywords: ['panel', '6', 'enam', 'awal', 'masalah', 'solusi', 'cerita'] },
+      { label: '3. Pesan Moral yang Ingin Disampaikan:', keywords: ['pesan', 'moral', 'bijak', 'aman', 'saring', 'hoaks', 'waktu', 'internet'] }
+    ],
+    explanation: `Contoh prompt lengkap:<br>
+    "Buatkan naskah komik edukasi 6 panel untuk siswa kelas 6 SD bertema Bijak Menggunakan Internet. <b>Tokoh:</b> Dani (siswa SD) dan Kak Sari. <b>Alur 6 panel:</b> Panel 1–2 Dani menerima pesan tautan berhadiah mencurigakan; Panel 3–4 Dani hampir mengeklik tetapi diingatkan Kak Sari untuk memeriksa sumber; Panel 5–6 Dani menghapus pesan tersebut dan memanfaatkan internet untuk belajar. <b>Pesan moral:</b> Selalu saring informasi dan jaga keamanan diri saat berinternet."`
+  },
+  {
+    num: 44, type: 'Uraian', cognitive: 'C5', element: 'Teknologi dan Konten Digital', topic: 'Dampak Teknologi Digital',
+    text: `Kamu menerima pesan berantai di grup pesan singkat yang berisi kabar bahwa sekolah akan diliburkan mendadak besok pagi. Jelaskan <b>3 langkah verifikasi informasi</b> yang harus kamu lakukan sebelum membagikan pesan tersebut kepada orang lain!`,
+    fields: [
+      { label: 'Langkah 1 (Periksa Sumber):', keywords: ['sumber', 'pengirim', 'resmi', 'cek', 'asal', 'penulis'] },
+      { label: 'Langkah 2 (Bandingkan / Konfirmasi):', keywords: ['banding', 'tanya', 'guru', 'sekolah', 'situs', 'konfirmasi', 'kredibel'] },
+      { label: 'Langkah 3 (Keputusan Berbagi):', keywords: ['tahan', 'jangan', 'bagikan', 'sebar', 'pasti', 'benar', 'hentikan'] }
+    ],
+    explanation: `1. <b>Periksa sumber dan pengirim informasi:</b> Pastikan apakah pesan berasal dari pengumuman resmi sekolah atau hanya pesan terusan tanpa identitas jelas.<br>
+    2. <b>Lakukan konfirmasi atau cek silang:</b> Tanyakan langsung kepada wali kelas/guru atau periksa kanal resmi sekolah.<br>
+    3. <b>Tahan diri untuk tidak langsung menyebarkan:</b> Jangan meneruskan pesan tersebut ke grup lain sebelum kebenarannya terbukti 100%.`
+  },
+  {
+    num: 45, type: 'Uraian', cognitive: 'C4', element: 'Teknologi dan Konten Digital', topic: 'Produksi dan Diseminasi Konten Digital',
+    text: `SD Nusantara akan mengadakan kegiatan <b>"Bazar Karya Kreatif dan Pentas Seni Siswa"</b> pada hari Sabtu mendatang. Tentukan jenis konten digital yang paling sesuai untuk mempromosikan kegiatan tersebut kepada orang tua dan warga sekitar, lalu jelaskan rancangan isi serta tampilannya!`,
+    fields: [
+      { label: '1. Jenis Konten Digital yang Dipilih:', keywords: ['poster', 'video', 'infografis', 'flayer', 'flyer', 'visual'] },
+      { label: '2. Rancangan Isi Informasi:', keywords: ['judul', 'waktu', 'tanggal', 'tempat', 'lokasi', 'acara', 'kegiatan', 'ajakan'] },
+      { label: '3. Rancangan Tampilan Visual:', keywords: ['warna', 'cerah', 'gambar', 'ilustrasi', 'huruf', 'jelas', 'menarik'] }
+    ],
+    explanation: `1. <b>Jenis Konten:</b> Poster digital (konten visual) atau video pendek (reels) yang mudah dibagikan melalui WhatsApp dan media sosial.<br>
+    2. <b>Rancangan Isi:</b> Judul acara yang jelas, hari/tanggal, jam pelaksanaan, lokasi sekolah, daftar kegiatan seru (bazar & pentas seni), serta kalimat ajakan hadir.<br>
+    3. <b>Rancangan Tampilan:</b> Menggunakan perpaduan warna cerah yang kontras, jenis huruf (font) yang mudah dibaca, serta ilustrasi anak-anak berkarya seni.`
+  }
+];
+
+let state = {
+  nama: '',
+  kelas: '',
+  currentIdx: 0,
+  answers: {},
+  evaluated: {},
+  timeLeft: 120 * 60,
+  timerId: null
+};
+
+function startQuiz() {
+  const nama = document.getElementById('input-nama').value.trim();
+  const kelas = document.getElementById('input-kelas').value.trim();
+  if (!nama || !kelas) {
+    document.getElementById('start-error').style.display = 'block';
+    return;
+  }
+  state.nama = nama;
+  state.kelas = kelas;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-exam').classList.remove('hidden');
+  document.getElementById('bottom-nav').classList.remove('hidden');
+  document.getElementById('disp-student').textContent = `${nama} • Kelas ${kelas}`;
+  buildMap();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  updateTimerUI();
+  state.timerId = setInterval(() => {
+    state.timeLeft--;
+    updateTimerUI();
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      submitQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const h = Math.floor(state.timeLeft / 3600);
+  const m = Math.floor((state.timeLeft % 3600) / 60);
+  const s = state.timeLeft % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = `⏱️ ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if (state.timeLeft <= 300) el.classList.add('urgent');
+}
+
+function buildMap() {
+  const grid = document.getElementById('map-grid');
+  grid.innerHTML = questions.map((q, idx) => {
+    let cls = 'map-btn';
+    if (idx === state.currentIdx) cls += ' active';
+    if (state.evaluated[idx] === true) cls += ' answered-correct';
+    else if (state.evaluated[idx] === false) cls += ' answered-wrong';
+    return `<button class="${cls}" onclick="goToQuestion(${idx})">${q.num}</button>`;
+  }).join('');
+  const answeredCount = Object.keys(state.evaluated).length;
+  document.getElementById('disp-progress').textContent = `Terjawab: ${answeredCount} / ${questions.length}`;
+}
+
+function toggleMap() {
+  document.getElementById('question-map-card').classList.toggle('hidden');
+}
+
+function goToQuestion(idx) {
+  state.currentIdx = idx;
+  renderQuestion();
+  buildMap();
+}
+
+function prevQuestion() {
+  if (state.currentIdx > 0) goToQuestion(state.currentIdx - 1);
+}
+
+function nextQuestion() {
+  if (state.currentIdx < questions.length - 1) goToQuestion(state.currentIdx + 1);
+}
+
+function renderQuestion() {
+  const idx = state.currentIdx;
+  const q = questions[idx];
+  const card = document.getElementById('question-card');
+  const isEvaluated = idx in state.evaluated;
+  const isCorrect = state.evaluated[idx];
+
+  const typeLabel = q.type === 'PG' ? 'Pilihan Ganda' :
+                    q.type === 'Isian' ? 'Isian Singkat' : 'Uraian';
+
+  let bodyHTML = `
+    <div class="q-header">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span class="q-num-badge">Soal No. ${q.num}</span>
+        <span class="q-type-badge">${typeLabel}</span>
+      </div>
+      <span class="q-cog-badge">Level ${q.cognitive}</span>
+    </div>
+    <div style="font-size:0.82rem; color:#64748b; font-weight:700; margin-bottom:8px;">Elemen: ${q.element} • Materi: ${q.topic}</div>
+    <div class="q-text">${q.text}</div>
+  `;
+
+  if (q.stimulus) {
+    bodyHTML += `<div class="stimulus-box">${q.stimulus}</div>`;
+  }
+
+  if (q.type === 'PG') {
+    const letters = ['A', 'B', 'C', 'D'];
+    const userAns = state.answers[idx];
+    bodyHTML += `<div class="options-list">`;
+    q.options.forEach((opt, oIdx) => {
+      let cls = 'option-item';
+      if (userAns === oIdx) cls += ' selected';
+      if (isEvaluated) {
+        if (oIdx === q.answer) cls += ' correct-opt';
+        else if (userAns === oIdx && oIdx !== q.answer) cls += ' wrong-opt';
+      }
+      bodyHTML += `
+        <div class="${cls}" onclick="selectPG(${idx}, ${oIdx})">
+          <div class="opt-marker">${letters[oIdx]}</div>
+          <div class="opt-label-text">${opt}</div>
+        </div>`;
+    });
+    bodyHTML += `</div>`;
+  } else {
+    const savedVals = state.answers[idx] || q.fields.map(() => '');
+    bodyHTML += `<div class="input-boxes-wrap">`;
+    q.fields.forEach((f, fIdx) => {
+      const inpId = `inp-${idx}-${fIdx}`;
+      if (q.type === 'Uraian') {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <textarea id="${inpId}" class="answer-textarea"
+                      oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                      placeholder="Tuliskan penjelasanmu secara lengkap...">${savedVals[fIdx] || ''}</textarea>
+          </div>`;
+      } else {
+        bodyHTML += `
+          <div class="sub-input-group">
+            <label class="sub-input-label" for="${inpId}">${f.label}</label>
+            <input type="text" id="${inpId}" class="answer-input" value="${savedVals[fIdx] || ''}"
+                   oninput="saveTextInput(${idx}, ${fIdx}, this.value)"
+                   placeholder="Ketik jawaban singkat di sini...">
+          </div>`;
+      }
+    });
+    bodyHTML += `</div>
+      <button class="btn btn-success" style="margin-top:12px; width:100%;" onclick="checkTextAnswer(${idx})">✔️ Periksa Jawaban</button>`;
+  }
+
+  if (isEvaluated) {
+    bodyHTML += `
+      <div class="feedback-box ${isCorrect ? 'feedback-correct' : 'feedback-wrong'}">
+        <div class="feedback-title">${isCorrect ? '✅ JAWABAN BENAR' : '❌ JAWABAN SALAH'}</div>
+        <div class="feedback-exp"><strong>Pembahasan:</strong><br>${q.explanation}</div>
+      </div>`;
+  }
+
+  card.innerHTML = bodyHTML;
+  document.getElementById('btn-prev').disabled = idx === 0;
+  document.getElementById('btn-prev').style.opacity = idx === 0 ? '0.5' : '1';
+  document.getElementById('btn-next').disabled = idx === questions.length - 1;
+  document.getElementById('btn-next').style.opacity = idx === questions.length - 1 ? '0.5' : '1';
+}
+
+function selectPG(qIdx, oIdx) {
+  state.answers[qIdx] = oIdx;
+  const isCorrect = oIdx === questions[qIdx].answer;
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function saveTextInput(qIdx, fIdx, val) {
+  if (!state.answers[qIdx]) state.answers[qIdx] = questions[qIdx].fields.map(() => '');
+  state.answers[qIdx][fIdx] = val;
+}
+
+function normalizeStr(s) {
+  return String(s || '').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+function checkTextAnswer(qIdx) {
+  const q = questions[qIdx];
+  const vals = state.answers[qIdx] || [];
+  if (vals.some((v, i) => !v || !v.trim())) {
+    alert('Harap lengkapi seluruh kotak jawaban yang tersedia terlebih dahulu!');
+    return;
+  }
+
+  let isCorrect = false;
+  if (q.type === 'Isian') {
+    isCorrect = q.fields.every((f, i) => {
+      const userVal = normalizeStr(vals[i]);
+      return f.accepted.some(acc => normalizeStr(acc) === userVal);
+    });
+  } else {
+    // Uraian: check meaningful length and keyword match per requested point
+    isCorrect = q.fields.every((f, i) => {
+      const userVal = normalizeStr(vals[i]);
+      if (userVal.length < 6) return false;
+      return f.keywords.some(kw => userVal.includes(kw.toLowerCase()));
+    });
+  }
+
+  state.evaluated[qIdx] = isCorrect;
+  playSound(isCorrect);
+  renderQuestion();
+  buildMap();
+}
+
+function openConfirmModal() {
+  const answered = Object.keys(state.evaluated).length;
+  const remaining = questions.length - answered;
+  document.getElementById('modal-unanswered-info').textContent =
+    remaining > 0 ? `Masih ada ${remaining} soal yang belum diperiksa/dijawab.` : `Semua 45 soal sudah dikerjakan dengan baik!`;
+  document.getElementById('confirm-modal').classList.add('show');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirm-modal').classList.remove('show');
+}
+
+function submitQuiz() {
+  closeConfirmModal();
+  if (state.timerId) clearInterval(state.timerId);
+
+  let correctCount = 0;
+  questions.forEach((q, idx) => {
+    if (state.evaluated[idx] === true) correctCount++;
+  });
+  const wrongCount = questions.length - correctCount;
+  const score = Math.round((correctCount / questions.length) * 100);
+
+  document.getElementById('screen-exam').classList.add('hidden');
+  document.getElementById('bottom-nav').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+
+  document.getElementById('res-identity').textContent = `${state.nama} • Kelas ${state.kelas}`;
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('res-correct').textContent = correctCount;
+  document.getElementById('res-wrong').textContent = wrongCount;
+}
+
+function toggleFullReview() {
+  const cont = document.getElementById('full-review-container');
+  cont.classList.toggle('hidden');
+  if (!cont.classList.contains('hidden') && !cont.innerHTML) {
+    cont.innerHTML = `<h3 style="color:#1e3a8a; margin-bottom:12px;">Pembahasan Lengkap 45 Soal</h3>` +
+      questions.map((q, idx) => {
+        const ok = state.evaluated[idx] === true;
+        return `
+          <div style="border:2px solid ${ok ? '#6ee7b7' : '#fca5a5'}; background:${ok ? '#f0fdf4' : '#fef2f2'}; border-radius:14px; padding:12px; margin-bottom:12px;">
+            <div style="font-weight:800; color:${ok ? '#065f46' : '#991b1b'}; margin-bottom:4px;">
+              No. ${q.num} (${q.type} • ${q.cognitive}) — ${ok ? '✅ BENAR' : '❌ SALAH / BELUM DIJAWAB'}
+            </div>
+            <div style="font-size:0.94rem; font-weight:600; margin-bottom:6px;">${q.text}</div>
+            ${q.stimulus ? `<div class="stimulus-box">${q.stimulus}</div>` : ''}
+            <div style="font-size:0.9rem; background:#fff; padding:9px 11px; border-radius:10px; border:1px solid #e2e8f0;">
+              <strong>Pembahasan:</strong><br>${q.explanation}
+            </div>
+          </div>`;
+      }).join('');
+  }
+}
+</script>
+</body>
+</html>
